@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bubu-Dudu Gaming Zone 🎮✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(-45deg, #ffeef2, #fff0f5, #ffe4e1, #fff5f7);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #4a4a4a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow: hidden;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .game-card {
+            background: rgba(255, 255, 255, 0.96);
+            width: 100%;
+            max-width: 380px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+            border: 3px solid #ffccd7;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+        .sticker-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px auto;
+        }
+        .sticker {
+            width: 100%;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .sticker.shake {
+            animation: stickerShake 0.5s ease-in-out;
+        }
+        @keyframes stickerShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px) rotate(-5deg); }
+            40%, 80% { transform: translateX(10px) rotate(5deg); }
+        }
+        h1 {
+            color: #ff4d79;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #5a5a5a;
+            margin-bottom: 18px;
+        }
+        .highlight {
+            color: #ff4d79;
+            font-weight: bold;
+        }
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff7597, #ff4d79);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+            transition: transform 0.1s ease;
+            margin-top: 10px;
+        }
+        .btn:active { transform: scale(0.95); }
+        
+        .slider-container {
+            margin: 20px 0;
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid #ffccd7;
+        }
+        .angry-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 50px;
+            background: linear-gradient(to right, #ffb6c1, #ff4d79);
+            outline: none;
+            margin: 10px 0;
+        }
+        .angry-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #d62851;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            background-color: #fff9fa;
+            color: #4a4a4a;
+            border: 2px solid #ffccd7;
+            padding: 14px 15px;
+            font-size: 0.95rem;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-align: left;
+            line-height: 1.4;
+        }
+        .option-btn:active { background-color: #ffe6ec; transform: scale(0.98); }
+        
+        .feedback-box {
+            display: none;
+            background-color: #fff0f3;
+            border: 2px dashed #ff4d79;
+            border-radius: 18px;
+            padding: 14px;
+            margin-top: 15px;
+            animation: boxShake 0.4s ease-in-out;
+        }
+        @keyframes boxShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .meter-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 50px;
+            margin: 15px 0;
+            overflow: hidden;
+            padding: 3px;
+            border: 1px solid #e0e0e0;
+        }
+        .meter-bar {
+            width: 0%;
+            height: 24px;
+            background: linear-gradient(90deg, #ff7597, #ff4d79);
+            border-radius: 50px;
+            text-align: center;
+            color: white;
+            line-height: 24px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: width 0.1s linear;
+        }
+
+        .touch-heart {
+            position: fixed;
+            color: #ff4d79;
+            pointer-events: none;
+            z-index: 9999;
+            animation: clickHeart 0.8s ease-out forwards;
+            font-size: 24px;
+        }
+        @keyframes clickHeart {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
+        }
+        .heart-particle {
+            position: fixed;
+            bottom: -20px;
+            color: #ff4d79;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUp 4s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <!-- SVG STICKER -->
+        <div class="sticker-container" id="stickerContainer">
+            <svg class="sticker" viewBox="0 0 100 100" id="bubuDuduSvg"></svg>
+        </div>
+
+        <!-- SCREEN 1: ANGRY METER -->
+        <div id="screen1" class="screen active">
+            <h1>Bubu-Dudu Gaming Zone 🕹️</h1>
+            <p>Hey meri pyaari <span class="highlight">Bubu, meri duniya, meri sabse khubsoorat angel</span>! Aapka Dudu aapko sach mein bohot zyada miss kar raha tha aur yahan aapke bina bilkul udaas baitha hai. Mujhe pata hai aap mujhse bohot gussa ho... Pehle sach-sach batao, abhi aapka gussa kitna percent hai?</p>
+            
+            <div class="slider-container">
+                <span style="font-weight: bold; color: #ff4d79;">Gussa Level: <span id="angryVal">50</span>%</span>
+                <input type="range" min="0" max="100" value="50" class="angry-slider" id="angrySlider" oninput="updateAngrySlider(this.value)">
+                <p id="sliderText" style="font-size: 0.85rem; font-style: italic; margin: 5px 0 0 0; color: #888;">"Dudu thoda sa dara hua hai..."</p>
+            </div>
+            
+            <button class="btn" onclick="playAudio('start'); goToScreen(2)">Maan Gaye? Let's Play! 💖</button>
+        </div>
+
+        <!-- SCREEN 2: QUIZ -->
+        <div id="screen2" class="screen">
+            <h1>Pyaar Ki Janch 🤔</h1>
+            <p>Chalo ek chhota sa test karte hain jisse doodh ka doodh aur paani ka paani ho jaye! Sach-sach batana ki is poori duniya mein sabse pyaara aur sabse khubsoorat gusse wali naak kiska hai?</p>
+            <button class="option-btn" onclick="showWrongFeedback()">A) Dudu ka</button>
+            <button class="option-btn" onclick="handleCorrectAnswer()">B) Meri pyaari Bubu ka (Jinka gussa ekdum cute aur unique hai)</button>
+            <div class="feedback-box" id="wrongFeedback">
+                <p class="feedback-text" style="color: #d62851;">Galat jawaab! 😋 Dudu ka gussa toh bilkul accha nahi lagta, gussa toh sirf meri pyaari Bubu ki naak par hi sabse zyada suit karta hai! Ek baar firse dhyan se select kijiye aap.</p>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: LOVE METER -->
+        <div id="screen3" class="screen">
+            <h1>Dudu's Love Meter 📈</h1>
+            <p>Ab Dudu ke dil ki checking ho rahi hai ki wo apni pyaari Bubu se kitna pyaar karta hai. Meter chal raha hai, thoda sa wait kijiye meri angel...</p>
+            <div class="meter-container">
+                <div id="loveBar" class="meter-bar">0%</div>
+            </div>
+            <p id="meterStatus" style="font-weight: 600; color: #ff4d79; font-size: 0.9rem;"></p>
+            <button id="meterNextBtn" class="btn" style="display:none;" onclick="goToScreen(4)">Aage Badhein 👉</button>
+        </div>
+
+        <!-- SCREEN 4: PUNISHMENT SELECTION -->
+        <div id="screen4" class="screen">
+            <h1>Dudu Ki Saza 🔥</h1>
+            <p>Dudu se sach mein bohot badi galti ho gayi hai aur wo saza ke liye bilkul taiyar hai! Aap khud apne haathon se Dudu ki saza chun lijiye:</p>
+            <button class="option-btn" onclick="selectPunishment('Milte hi Bubu ko dher saari pyaari-pyaari chummiyan aur bohot saara pyaar dena! 💋❤️')">💋 Option 1: Bohot Saari Chummi Aur Pyaar</button>
+            <button class="option-btn" onclick="selectPunishment('Kaan pakad kar 50 baar uthak-baithak karna aur sorry bolna! 🥺')">🥺 Option 2: Kaan Pakad Ke 50 Baar Sorry</button>
+            <button class="option-btn" onclick="selectPunishment('Bubu ko apni godi me uthakar dher saara pyaar karna aur gale lagana! 🤗')">🤗 Option 3: Godi Me Leke Bohot Pyaar Karna</button>
+            
+            <div id="punishResult" class="feedback-box" style="background-color: #e6ffed; border-color: #28a745;">
+                <p id="punishText" style="color: #1e7e34; font-weight: bold; font-size: 0.95rem;"></p>
+            </div>
+            <button id="punishNextBtn" class="btn" style="display:none;" onclick="goToScreen(5)">Saza Manzoor! Aage Chalein 👇</button>
+        </div>
+
+        <!-- SCREEN 5: EXPLANATION -->
+        <div id="screen5" class="screen">
+            <h1>Sachai Jo Bubu Ko Jan ni Chahiye 🥺</h1>
+            <p style="text-align: left; font-size: 0.9rem; margin-bottom: 12px;">Meri pyaari khubsoorat <span class="highlight">Bubu</span>,</p>
+            <p style="text-align: left; font-size: 0.9rem; margin-bottom: 12px;">Jab aapne pehle mana kiya na ki mat aao family ka plan hai, toh maine ghar par sabko bol diya ki aaj office ki chutti hai aur main kahin bahar nahi ja raha, bas ghar par aaram karunga.</p>
+            <p style="text-align: left; font-size: 0.9rem; margin-bottom: 12px;">Uske thode time baad jab aapka plan cancel hua aur aapne achanak kaha ki aajao, tab tak main ghar par sabke saamne lock ho chuka تھا! Agar main achanak se bahaane banakar nikalta toh sab pakad lete ki Dudu achanak kahan bhaag raha hai aur sab shak karte! 🙈</p>
+            <p style="text-align: left; font-size: 0.9rem; margin-bottom: 15px;">Main aapse milne ke liye kitna zyada bechain tha aur mera dil kitna tadap raha tha, aap soch bhi nahi sakti. Please apne is Dudu ki problem ko samajh kar ek pyaari si, meethi si smile de dijiye na?</p>
+            <button class="btn" onclick="playAudio('win'); goToScreen(6)">Mujhe Maaf Karke Smile Kijiye? 😊</button>
+        </div>
+
+        <!-- SCREEN 6: WINNER -->
+        <div id="screen6" class="screen">
+            <h1>Yaaayyy! Level Cleared! 🎉🏆</h1>
+            <p style="font-size: 2rem; margin: 10px 0;">🥰✨❤️</p>
+            <p style="font-size: 0.9rem; line-height: 1.6;">Aap ye special game poori tarah se jeet gayi hain! Aur jo saza aapne chunni hai, Dudu use milte hi ekdum imandari se poora karega.</p>
+            <p style="font-size: 0.95rem; font-weight: bold; margin-top: 12px; color: #ff4d79;">Ab please bilkul bhi gussa mat rahiye, aapki wo pyaari si smile hi toh is Dudu ki jeene ki wajah hai. I Love You so much meri sabse pyaari Bubu! 😘</p>
+        </div>
+    </div>
+
+    <script>
+        // Audio Synth Engine
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playAudio(type) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                if(type === 'start') {
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.15);
+                } else if(type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+                } else if(type === 'win') {
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+                }
+            } catch(e){}
+        }
+
+        const svgTemplates = {
+            pleading: `<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="7" fill="#ffe6ec"/><circle cx="80" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="80" cy="18" r="7" fill="#ffe6ec"/><circle cx="24" cy="62" r="8" fill="#ffb3c6" opacity="0.6"/><circle cx="76" cy="62" r="8" fill="#ffb3c6" opacity="0.6"/><circle cx="38" cy="48" r="6" fill="#4a4a4a"/><circle cx="36" cy="46" r="2" fill="#ffffff"/><circle cx="62" cy="48" r="6" fill="#4a4a4a"/><circle cx="60" cy="46" r="2" fill="#ffffff"/><path d="M 46 58 Q 50 62 54 58" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 50 54 L 50 58" stroke="#4a4a4a" stroke-width="3" fill="none"/><ellipse cx="50" cy="53" rx="3" ry="2" fill="#4a4a4a"/>`,
+            sad: `<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="7" fill="#ffe6ec"/><circle cx="80" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="80" cy="18" r="7" fill="#ffe6ec"/><circle cx="38" cy="48" r="5" fill="#4a4a4a"/><circle cx="62" cy="48" r="5" fill="#4a4a4a"/><path d="M 32 38 Q 38 34 42 39" stroke="#4a4a4a" stroke-width="2" fill="none"/><path d="M 68 38 Q 62 34 58 39" stroke="#4a4a4a" stroke-width="2" fill="none"/><path d="M 44 62 Q 50 55 56 62" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 38 54 Q 35 62 38 64 Q 41 62 38 54" fill="#3a9ad9"/>`,
+            happy: `<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="20" cy="18" r="7" fill="#ffe6ec"/><circle cx="80" cy="18" r="12" fill="#ffffff" stroke="#ffccd7" stroke-width="3"/><circle cx="80" cy="18" r="7" fill="#ffe6ec"/><circle cx="22" cy="62" r="9" fill="#ff99b2" opacity="0.8"/><circle cx="78" cy="62" r="9" fill="#ff99b2" opacity="0.8"/><path d="M 32 48 Q 38 40 44 48" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 56 48 Q 62 40 68 48" stroke="#4a4a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 40 58 Q 50 70 60 58 Z" fill="#ff4d79"/>`
+        };
+
+        function changeSticker(type) {
+            document.getElementById('bubuDuduSvg').innerHTML = svgTemplates[type];
+        }
+
+        function updateAngrySlider(val) {
+            document.getElementById('angryVal').innerText = val;
+            const text = document.getElementById('sliderText');
+            if(val < 30) { changeSticker('happy'); text.innerText = '"Bubu thoda maan rahi hain... 🥰"'; }
+            else if(val < 70) { changeSticker('pleading'); text.innerText = '"Dudu thoda sa dara hua hai... 🥺"'; }
+            else { changeSticker('sad'); text.innerText = '"Bachao! Bubu bohot gusse mein hain! 😭"'; }
+        }
+
+        function goToScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNum).classList.add('active');
+            if (screenNum === 6) {
+                changeSticker('happy'); triggerConfetti(); triggerHearts();
+            } else if (screenNum === 3) {
+                startLoveMeter();
+            } else {
+                changeSticker('pleading');
+            }
+        }
+
+        function showWrongFeedback() {
+            playAudio('wrong'); changeSticker('sad');
+            const sticker = document.getElementById('stickerContainer');
+            sticker.classList.add('shake'); setTimeout(() => sticker.classList.remove('shake'), 500);
+            const feedback = document.getElementById('wrongFeedback');
+            feedback.style.display = 'block'; feedback.style.animation = 'none';
+            setTimeout(() => feedback.style.animation = 'boxShake 0.4s ease-in-out', 10);
+        }
+
+        function handleCorrectAnswer() {
+            playAudio('start');
+            document.getElementById('wrongFeedback').style.display = 'none';
+            goToScreen(3);
+        }
+
+        function startLoveMeter() {
+            let bar = document.getElementById('loveBar');
+            let status = document.getElementById('meterStatus');
+            let nextBtn = document.getElementById('meterNextBtn');
+            let progress = 0;
+            let interval = setInterval(() => {
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        bar.style.width = '100%'; bar.innerHTML = 'Infinite Love! ❤️';
+                        status.innerHTML = 'Oh teri! Pyaar measure karne wala system hi crash ho gaya, Dudu ka pyaar limit se baahar hai!';
+                        nextBtn.style.display = 'block'; changeSticker('happy'); playAudio('win');
+                    }, 350);
+                } else {
+                    progress += 5; bar.style.width = progress + '%'; bar.innerHTML = progress + '%';
+                    if (progress === 40) status.innerHTML = 'Pyaar bohot tezi se badh raha hai...';
+                    if (progress === 80) status.innerHTML = 'Bas thoda sa aur wait kijiye...';
+                }
+            }, 85);
+        }
+
+        function selectPunishment(txt) {
+            playAudio('start');
+            document.getElementById('punishText').innerText = "Saza Checked: " + txt;
+            document.getElementById('punishResult').style.display = 'block';
+            document.getElementById('punishNextBtn').style.display = 'block';
+        }
+
+        // Ripple Touch Animation
+        document.body.addEventListener('click', function(e) {
+            const heart = document.createElement('div');
+            heart.classList.add('touch-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle'); heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 90 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2.5 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3500);
+        }
+        setInterval(createHeart, 500);
+
+        function triggerHearts() { for (let i = 0; i < 30; i++) setTimeout(createHeart, i * 60); }
+
+        function triggerConfetti() {
+            const colors = ['#ff4d79', '#ffccd7', '#ff1493', '#ffd700'];
+            for(let i=0; i<60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+        changeSticker('pleading');
+    </script>
+</body>
+</html>
